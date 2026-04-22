@@ -125,6 +125,47 @@ export order and never collide across runs.
 
 ---
 
+## Photos setup
+
+Before running the script, you need to configure the following inside the
+macOS **Photos** app.
+
+### 1. Smart album — `SYS-NotExported`
+
+Create a **Smart Album** at the **root level** of your Photos library (not
+inside any folder) with the following rule:
+
+> **Keyword** — **does not include** — `exportedT`
+
+This album automatically contains every photo that has not yet been exported.
+The script reads from this album (configurable via `ALBUM_NAME`) to know what
+to process next.
+
+After a photo is exported successfully, the script adds the `exportedT` keyword
+to it, which removes it from this smart album automatically.
+
+### 2. Destination keyword — `a:<folder>`
+
+Each photo you want to export **must have a keyword** that specifies which
+sub-folder it should be placed in on the external drive. The keyword format is:
+
+```
+a:<folder-name>
+```
+
+Examples:
+
+| Keyword on the photo | Exported to |
+|---|---|
+| `a:Holidays` | `…/exported/Holidays/` |
+| `a:Family` | `…/exported/Family/` |
+| `a:Family/2025` | `…/exported/Family/2025/` |
+
+Photos without an `a:` keyword are **skipped** (logged as a warning) and left
+in the `SYS-NotExported` album for the next run.
+
+---
+
 ## Prerequisites
 
 | Requirement | Notes |
